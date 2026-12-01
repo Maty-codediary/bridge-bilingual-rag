@@ -82,7 +82,7 @@ with tab_ask:
     if uploaded:
         with st.spinner("Reading your PDF (30s)..."):
             active = index_pdf(uploaded.getvalue(), uploaded.name)
-            st.caption('Only the first 30 pages are indexed, to kepp it fast on free hosting')
+            st.caption('Only the first 30 pages are indexed, to keep it fast on free hosting')
     if st.button("Ask") and question:
         with st.spinner("Searching the document..."):
             q_vector = embedder.encode([question]).tolist()
@@ -119,7 +119,7 @@ with tab_eval:
     summary = pd.read_csv("eval_summary.csv")
     st.bar_chart(summary.set_index("experiment")["hit_rate"], horizontal=True)   
     st.dataframe(summary, hide_index=True)
-    st.caption('The live app uses MiniLM: bge-m3 scored best (72%) but is to large for free hosting. Swapping it in is a one-line change on a bigger server.')
+    st.caption('The live app uses MiniLM: bge-m3 scored best (72%) but is too large for free hosting. Swapping it in is a one-line change on a bigger server.')
 
     details = pd.read_csv("eval_details.csv")
     st.dataframe(details[['question', 'hit', 'company', 'pages', 'found_pages']], hide_index=True)
